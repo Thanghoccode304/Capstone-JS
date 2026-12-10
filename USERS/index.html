@@ -1,16 +1,187 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>User</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link
-      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
-  </body>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="NEXORA — Cửa hàng điện thoại chính hãng." />
+  <title>NEXORA — Công nghệ trong tầm tay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111827',
+            brand: '#5B5CE2',
+            'brand-dark': '#4546C8',
+            mist: '#F5F6FA'
+          },
+          boxShadow: {
+            soft: '0 16px 45px rgba(17, 24, 39, .08)',
+            card: '0 8px 28px rgba(17, 24, 39, .06)'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+  <!-- Announcement bar -->
+  <div class="bg-ink px-4 py-2 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
+    Ưu đãi mùa lễ hội · Miễn phí giao hàng cho đơn từ 5.000.000₫
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#home" class="flex shrink-0 items-center gap-2" aria-label="NEXORA trang chủ">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-white">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M5 18V6l14 12V6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight">NEXORA<span class="text-brand">.</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex" aria-label="Điều hướng chính">
+        <a class="nav-link text-ink" href="#home">Trang chủ</a>
+        <a class="nav-link" href="#products">Sản phẩm</a>
+        <a class="nav-link" href="#benefits">Về chúng tôi</a>
+      </nav>
+
+      <div class="flex flex-1 items-center justify-end gap-2 sm:gap-3">
+        <label class="relative hidden w-full max-w-xs sm:block">
+          <span class="sr-only">Tìm kiếm sản phẩm</span>
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm điện thoại..." class="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-4 text-sm outline-none transition focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10" />
+        </label>
+        <button id="openCartBtn" class="relative flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white transition hover:bg-brand" type="button" aria-label="Mở giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M4 5h2l2 10.5h9.8L20 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.3" fill="currentColor"/><circle cx="17" cy="19" r="1.3" fill="currentColor"/></svg>
+          <span class="hidden sm:inline">Giỏ hàng</span>
+          <span id="cartCount" class="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero-section overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.02fr_.98fr] lg:px-8 lg:py-24">
+        <div class="relative z-10">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white/80 px-3 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-brand shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span> Công nghệ mới · Trải nghiệm mới
+          </div>
+          <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">Nâng tầm trải nghiệm <span class="text-brand">di động.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">Khám phá những chiếc smartphone phù hợp với phong cách của bạn. Sản phẩm chính hãng, giá tốt và dịch vụ tận tâm.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#products" class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark">Khám phá sản phẩm <span aria-hidden="true">→</span></a>
+            <span class="text-xs font-medium text-slate-500">Tư vấn miễn phí · Đổi trả dễ dàng</span>
+          </div>
+          <div class="mt-11 flex flex-wrap gap-8 border-t border-slate-200/80 pt-6">
+            <div><p class="text-2xl font-extrabold">100%</p><p class="mt-1 text-xs text-slate-500">Chính hãng</p></div>
+            <div><p class="text-2xl font-extrabold">12 tháng</p><p class="mt-1 text-xs text-slate-500">Bảo hành</p></div>
+            <div><p class="text-2xl font-extrabold">24/7</p><p class="mt-1 text-xs text-slate-500">Hỗ trợ khách hàng</p></div>
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-xl">
+          <div class="hero-orb absolute -right-5 -top-8 h-52 w-52 rounded-full bg-brand/15 blur-3xl sm:h-72 sm:w-72"></div>
+          <div class="hero-image-wrap relative rounded-[2rem] bg-gradient-to-br from-[#e6e7ff] via-[#f5f5ff] to-[#d9e4ff] p-5 sm:p-8">
+            <div class="absolute left-8 top-8 rounded-2xl bg-white/90 px-4 py-3 shadow-card backdrop-blur">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Bộ sưu tập mới</p>
+              <p class="mt-1 text-sm font-extrabold">Flagship 2026</p>
+            </div>
+            <img class="hero-product mx-auto aspect-[4/3] w-full object-contain drop-shadow-2xl" src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=85" alt="Điện thoại thông minh nổi bật" />
+            <div class="absolute bottom-6 right-6 rounded-2xl bg-ink px-4 py-3 text-white shadow-xl sm:bottom-9 sm:right-9">
+              <p class="text-[10px] font-medium text-white/60">Ưu đãi lên đến</p>
+              <p class="text-xl font-extrabold">20% OFF</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-5 -left-4 hidden rounded-2xl border border-white bg-white px-4 py-3 shadow-soft sm:block">
+            <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-lg">✦</span><div><p class="text-xs font-bold">Lựa chọn thông minh</p><p class="text-[10px] text-slate-500">Chất lượng tạo khác biệt</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="border-y border-slate-100 bg-white">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-6 sm:px-6 md:grid-cols-4 lg:px-8">
+        <div class="flex items-center gap-3"><span class="benefit-icon">🚚</span><div><p class="text-xs font-bold sm:text-sm">Giao hàng nhanh</p><p class="mt-0.5 text-[10px] text-slate-500 sm:text-xs">Toàn quốc</p></div></div>
+        <div class="flex items-center gap-3"><span class="benefit-icon">🛡️</span><div><p class="text-xs font-bold sm:text-sm">Bảo hành chính hãng</p><p class="mt-0.5 text-[10px] text-slate-500 sm:text-xs">An tâm sử dụng</p></div></div>
+        <div class="flex items-center gap-3"><span class="benefit-icon">↻</span><div><p class="text-xs font-bold sm:text-sm">Đổi trả linh hoạt</p><p class="mt-0.5 text-[10px] text-slate-500 sm:text-xs">Theo chính sách shop</p></div></div>
+        <div class="flex items-center gap-3"><span class="benefit-icon">♡</span><div><p class="text-xs font-bold sm:text-sm">Hỗ trợ tận tâm</p><p class="mt-0.5 text-[10px] text-slate-500 sm:text-xs">Luôn sẵn sàng</p></div></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[.2em] text-brand">Cửa hàng NEXORA</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Sản phẩm nổi bật</h2>
+          <p class="mt-3 max-w-xl text-sm leading-6 text-slate-500">Chọn thiết bị phù hợp với nhu cầu làm việc, sáng tạo và giải trí của bạn.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:items-end">
+          <label for="typeFilter" class="text-xs font-bold text-slate-500">Lọc theo thương hiệu</label>
+          <div class="relative w-full sm:w-52">
+            <select id="typeFilter" class="w-full appearance-none rounded-xl border border-slate-200 bg-white px-4 py-3 pr-10 text-sm font-semibold outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10">
+              <option value="all">Tất cả sản phẩm</option>
+              <option value="samsung">Samsung</option>
+              <option value="iphone">iPhone</option>
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <p id="resultCount" class="text-xs font-medium text-slate-500">Đang tải sản phẩm...</p>
+        <div class="flex items-center gap-2 text-xs text-slate-500"><span class="h-2 w-2 rounded-full bg-emerald-500"></span><span id="apiStatus">Đang kết nối dữ liệu</span></div>
+      </div>
+
+      <div id="productGrid" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
+        <!-- Product cards are rendered by js/controllers/main.js -->
+      </div>
+      <div id="emptyState" class="hidden rounded-3xl border border-dashed border-slate-200 px-6 py-16 text-center">
+        <div class="text-4xl">⌕</div><h3 class="mt-4 text-lg font-bold">Không tìm thấy sản phẩm</h3><p class="mt-2 text-sm text-slate-500">Thử thay đổi từ khóa hoặc bộ lọc.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div><a href="#home" class="text-xl font-extrabold tracking-tight">NEXORA<span class="text-[#8B8CFF]">.</span></a><p class="mt-2 max-w-sm text-xs leading-5 text-white/55">Công nghệ trong tầm tay. Lựa chọn thiết bị phù hợp, tận hưởng trải nghiệm khác biệt.</p></div>
+      <div class="text-xs leading-6 text-white/55"><p>© 2026 NEXORA Store</p><p>Website demo Capstone JavaScript · Giao diện khách hàng</p></div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-40 hidden bg-slate-950/45 backdrop-blur-[2px]" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-white shadow-2xl" aria-label="Giỏ hàng" aria-hidden="true">
+    <div class="flex items-center justify-between border-b border-slate-100 px-5 py-5 sm:px-6">
+      <div><p class="text-xs font-bold uppercase tracking-widest text-brand">Đơn hàng của bạn</p><h2 class="mt-1 text-xl font-extrabold">Giỏ hàng <span id="drawerCartCount" class="text-slate-400">(0)</span></h2></div>
+      <button id="closeCartBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xl text-slate-600 transition hover:bg-slate-200" aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-2 sm:px-6"></div>
+    <div class="border-t border-slate-100 bg-white px-5 pb-6 pt-4 sm:px-6">
+      <div class="mb-2 flex justify-between text-sm text-slate-500"><span>Tạm tính</span><span id="subtotal">0₫</span></div>
+      <div class="mb-5 flex justify-between"><span class="font-bold">Tổng thanh toán</span><strong id="totalPrice" class="text-xl font-extrabold text-brand">0₫</strong></div>
+      <button id="checkoutBtn" type="button" class="w-full rounded-full bg-brand px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none">Thanh toán</button>
+      <p class="mt-3 text-center text-[10px] leading-4 text-slate-400">Đây là giao diện demo. Thanh toán sẽ xác nhận đơn mẫu và làm trống giỏ hàng.</p>
+    </div>
+  </aside>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-4 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-xl transition-all" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script type="module" src="./js/controllers/main.js"></script>
+</body>
 </html>

@@ -290,7 +290,7 @@ async function fetchProducts() {
           name: item.name,
           price: item.price,
           screen: item.screen,
-          backCamera: item.backCamera ?? item.blackCamera ?? "",
+          backCamera: item.backCamera ?? "",
           frontCamera: item.frontCamera,
           img: item.img,
           desc: item.desc,
