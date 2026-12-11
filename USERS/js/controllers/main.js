@@ -142,6 +142,45 @@ function showToast(message) {
   }, 2600);
 }
 
+const BRAND_LABELS = {
+  iphone: "iPhone",
+  samsung: "Samsung",
+  xiaomi: "Xiaomi",
+  oppo: "OPPO",
+};
+
+function formatBrandLabel(type) {
+  const normalized = String(type || "").trim().toLowerCase();
+  if (BRAND_LABELS[normalized]) return BRAND_LABELS[normalized];
+  if (!normalized) return "Smartphone";
+  return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+}
+
+// Đồng bộ danh mục hãng từ dữ liệu API vào dropdown lọc mà vẫn giữ nguyên giao diện.
+function syncTypeFilterOptions(products) {
+  if (!dom.typeFilter) return;
+  const currentVal = dom.typeFilter.value || "all";
+  const baseTypes = ["iphone", "samsung", "xiaomi", "oppo"];
+  const apiTypes = products
+    .map((p) => p.normalizedType)
+    .filter(Boolean);
+  const allTypes = Array.from(new Set([...baseTypes, ...apiTypes]));
+
+  dom.typeFilter.innerHTML = [
+    '<option value="all">Tất cả sản phẩm</option>',
+    ...allTypes.map(
+      (t) => `<option value="${escapeHTML(t)}">${escapeHTML(formatBrandLabel(t))}</option>`
+    ),
+  ].join("");
+
+  if (currentVal === "all" || allTypes.includes(currentVal)) {
+    dom.typeFilter.value = currentVal;
+  } else {
+    dom.typeFilter.value = "all";
+    state.activeFilter = "all";
+  }
+}
+
 // Tạo đối tượng Product từ dữ liệu trả về của API.
 function createProduct(item) {
   return new Product(
@@ -149,7 +188,7 @@ function createProduct(item) {
     item.name,
     item.price,
     item.screen,
-    item.backCamera,
+    item.backCamera ?? item.blackCamera ?? "",
     item.frontCamera,
     item.img || item.image || item.thumbnail,
     item.desc || item.description,
@@ -166,6 +205,7 @@ function loadProducts() {
     .then((result) => {
       const data = Array.isArray(result.data) ? result.data : [];
       state.products = data.map(createProduct);
+      syncTypeFilterOptions(state.products);
       dom.apiStatus.textContent = "Đã kết nối MockAPI";
       renderProducts();
     })
@@ -175,6 +215,7 @@ function loadProducts() {
         "Không kết nối được API · Đang dùng dữ liệu demo";
       showToast("Không tải được API. Đang hiển thị dữ liệu mẫu.");
       state.products = FALLBACK_PRODUCTS.map(createProduct);
+      syncTypeFilterOptions(state.products);
       renderProducts();
     });
 }
@@ -203,12 +244,7 @@ function renderProducts() {
 
   dom.productGrid.innerHTML = visibleProducts
     .map((product) => {
-      const brandName =
-        product.normalizedType === "iphone"
-          ? "iPhone"
-          : product.normalizedType === "samsung"
-            ? "Samsung"
-            : "Smartphone";
+      const brandName = formatBrandLabel(product.normalizedType);
 
       return `
         <article class="product-card group flex flex-col">

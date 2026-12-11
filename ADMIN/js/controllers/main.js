@@ -286,7 +286,7 @@ async function fetchProducts() {
     state.products = rawList.map(
       (item) =>
         new Product({
-          id: item.id,
+          id: item.id ?? item.name ?? "",
           name: item.name,
           price: item.price,
           screen: item.screen,
@@ -405,8 +405,19 @@ async function handleFormSubmit(event) {
 
   try {
     if (state.editingId) {
-      await productService.updateProduct(state.editingId, payload);
-      showToast("Cập nhật sản phẩm thành công!");
+      const response = await productService.updateProduct(state.editingId, payload);
+      if (
+        response?.data &&
+        payload.name &&
+        response.data.name !== payload.name
+      ) {
+        showToast(
+          "MockAPI không cho sửa Tên vì trường Object ID trên MockAPI đang đặt là 'name' thay vì 'id'!",
+          "error"
+        );
+      } else {
+        showToast("Cập nhật sản phẩm thành công!");
+      }
     } else {
       await productService.createProduct(payload);
       showToast("Thêm sản phẩm mới thành công!");
