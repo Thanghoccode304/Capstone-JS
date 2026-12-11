@@ -1,19 +1,16 @@
-export class Product {
-  // Chuẩn hóa dữ liệu sản phẩm từ API thành các thuộc tính dùng trong giao diện.
-  constructor({
-    id = "",
-    name = "",
-    price = 0,
-    screen = "",
-    backCamera = "",
-    frontCamera = "",
-    img = "",
-    image = "",
-    thumbnail = "",
-    desc = "",
-    description = "",
-    type = "",
-  } = {}) {
+class Product {
+  // Khởi tạo đối tượng sản phẩm từ dữ liệu API.
+  constructor(
+    id,
+    name,
+    price,
+    screen,
+    backCamera,
+    frontCamera,
+    img,
+    desc,
+    type,
+  ) {
     this.id = String(id ?? "");
     this.name = String(name || "Sản phẩm chưa có tên");
     this.price = Number(price) || 0;
@@ -21,14 +18,20 @@ export class Product {
     this.backCamera = String(backCamera ?? "");
     this.frontCamera = String(frontCamera ?? "");
     this.img =
-      String(img || image || thumbnail || "") ||
+      String(img || "") ||
       "https://placehold.co/600x600/f1f1ff/5b5ce2?text=NEXORA";
-    this.desc = String(desc || description || "");
-    this.type = String(type ?? "").trim().toLowerCase();
+    this.desc = String(desc ?? "");
+    this.type = String(type ?? "")
+      .trim()
+      .toLowerCase();
   }
 
-  // Trả về loại sản phẩm đã được chuẩn hóa để phục vụ lọc dữ liệu.
+  // Trả về loại sản phẩm đã chuẩn hóa để lọc dữ liệu.
   get normalizedType() {
-    return this.type;
+    return String(this.type || "")
+      .trim()
+      .toLowerCase();
   }
 }
+
+export default Product;

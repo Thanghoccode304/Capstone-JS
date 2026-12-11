@@ -1,6 +1,8 @@
-import { CartItem } from "../models/CartItem.js";
-import { Product } from "../models/Product.js";
-import { productService } from "../services/productService.js";
+import Api from "../services/productService.js";
+import Product from "../models/Product.js";
+import CartItem from "../models/CartItem.js";
+
+const api = new Api();
 
 const STORAGE_KEY_CART = "nexora_cart_v1";
 const FALLBACK_IMG = "https://placehold.co/600x600/f1f1ff/5b5ce2?text=NEXORA";
@@ -140,22 +142,41 @@ function showToast(message) {
   }, 2600);
 }
 
-// Tải danh sách sản phẩm từ API; nếu lỗi thì dùng dữ liệu mẫu.
-async function loadProducts() {
-  try {
-    dom.apiStatus.textContent = "Đang tải từ MockAPI...";
-    const data = await productService.getProducts();
-    dom.apiStatus.textContent = "Đã kết nối MockAPI";
-    state.products = data.map((item) => new Product(item));
-  } catch (error) {
-    console.error("Lỗi tải sản phẩm từ API:", error);
-    dom.apiStatus.textContent =
-      "Không kết nối được API · Đang dùng dữ liệu demo";
-    showToast("Không tải được API. Đang hiển thị dữ liệu mẫu.");
-    state.products = FALLBACK_PRODUCTS.map((item) => new Product(item));
-  }
+// Tạo đối tượng Product từ dữ liệu trả về của API.
+function createProduct(item) {
+  return new Product(
+    item.id,
+    item.name,
+    item.price,
+    item.screen,
+    item.backCamera,
+    item.frontCamera,
+    item.img || item.image || item.thumbnail,
+    item.desc || item.description,
+    item.type,
+  );
+}
 
-  renderProducts();
+// Tải danh sách sản phẩm từ API; nếu lỗi thì dùng dữ liệu mẫu.
+function loadProducts() {
+  dom.apiStatus.textContent = "Đang tải từ MockAPI...";
+  const promise = api.getProductListApi();
+
+  promise
+    .then((result) => {
+      const data = Array.isArray(result.data) ? result.data : [];
+      state.products = data.map(createProduct);
+      dom.apiStatus.textContent = "Đã kết nối MockAPI";
+      renderProducts();
+    })
+    .catch((error) => {
+      console.error("Lỗi tải sản phẩm từ API:", error);
+      dom.apiStatus.textContent =
+        "Không kết nối được API · Đang dùng dữ liệu demo";
+      showToast("Không tải được API. Đang hiển thị dữ liệu mẫu.");
+      state.products = FALLBACK_PRODUCTS.map(createProduct);
+      renderProducts();
+    });
 }
 
 // Lọc sản phẩm theo hãng và từ khóa tìm kiếm đang được chọn.
