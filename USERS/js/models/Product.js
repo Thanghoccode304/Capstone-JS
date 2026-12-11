@@ -1,4 +1,5 @@
 export class Product {
+  // Chuẩn hóa dữ liệu sản phẩm từ API thành các thuộc tính dùng trong giao diện.
   constructor({
     id = "",
     name = "",
@@ -26,6 +27,7 @@ export class Product {
     this.type = String(type ?? "").trim().toLowerCase();
   }
 
+  // Trả về loại sản phẩm đã được chuẩn hóa để phục vụ lọc dữ liệu.
   get normalizedType() {
     return this.type;
   }

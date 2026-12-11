@@ -81,6 +81,7 @@ const dom = {
 
 let toastTimer;
 
+// Định dạng giá tiền theo chuẩn tiền tệ Việt Nam.
 function formatCurrency(value) {
   return new Intl.NumberFormat("vi-VN", {
     style: "currency",
@@ -89,6 +90,7 @@ function formatCurrency(value) {
   }).format(value);
 }
 
+// Chuyển các ký tự đặc biệt thành HTML entity để tránh chèn mã không an toàn.
 function escapeHTML(value) {
   return String(value ?? "").replace(
     /[&<>"']/g,
@@ -103,6 +105,7 @@ function escapeHTML(value) {
   );
 }
 
+// Đọc giỏ hàng từ localStorage và khôi phục thành các đối tượng CartItem.
 function loadCart() {
   try {
     const savedCart = JSON.parse(
@@ -120,10 +123,12 @@ function loadCart() {
   }
 }
 
+// Lưu trạng thái giỏ hàng hiện tại vào localStorage.
 function saveCart() {
   localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(state.cart));
 }
 
+// Hiển thị thông báo tạm thời và tự động ẩn sau 2.6 giây.
 function showToast(message) {
   dom.toast.textContent = message;
   dom.toast.classList.remove("translate-y-4", "opacity-0");
@@ -135,6 +140,7 @@ function showToast(message) {
   }, 2600);
 }
 
+// Tải danh sách sản phẩm từ API; nếu lỗi thì dùng dữ liệu mẫu.
 async function loadProducts() {
   try {
     dom.apiStatus.textContent = "Đang tải từ MockAPI...";
@@ -152,6 +158,7 @@ async function loadProducts() {
   renderProducts();
 }
 
+// Lọc sản phẩm theo hãng và từ khóa tìm kiếm đang được chọn.
 function getVisibleProducts() {
   const keyword = state.searchKeyword.trim().toLocaleLowerCase("vi-VN");
 
@@ -165,6 +172,7 @@ function getVisibleProducts() {
   });
 }
 
+// Tạo và hiển thị danh sách sản phẩm dưới dạng HTML.
 function renderProducts() {
   const visibleProducts = getVisibleProducts();
 
@@ -219,6 +227,7 @@ function renderProducts() {
     .join("");
 }
 
+// Thêm sản phẩm vào giỏ hoặc tăng số lượng nếu đã tồn tại.
 function addToCart(productId) {
   const product = state.products.find(
     (item) => String(item.id) === String(productId),
@@ -240,6 +249,7 @@ function addToCart(productId) {
   showToast(`Đã thêm ${product.name} vào giỏ hàng`);
 }
 
+// Thay đổi số lượng sản phẩm và xóa sản phẩm khi số lượng về 0.
 function changeQuantity(productId, amount) {
   const item = state.cart.find(
     (cartItem) => String(cartItem.product.id) === String(productId),
@@ -258,6 +268,7 @@ function changeQuantity(productId, amount) {
   renderCart();
 }
 
+// Xóa một sản phẩm khỏi giỏ hàng.
 function removeFromCart(productId) {
   state.cart = state.cart.filter(
     (item) => String(item.product.id) !== String(productId),
@@ -267,6 +278,7 @@ function removeFromCart(productId) {
   showToast("Đã xóa sản phẩm khỏi giỏ hàng");
 }
 
+// Cập nhật giao diện giỏ hàng, tổng số lượng và tổng tiền.
 function renderCart() {
   const totalQuantity = state.cart.reduce(
     (sum, item) => sum + item.quantity,
@@ -321,6 +333,7 @@ function renderCart() {
     .join("");
 }
 
+// Mở ngăn giỏ hàng và khóa cuộn trang nền.
 function openCart() {
   dom.cartDrawer.classList.add("is-open");
   dom.cartDrawer.setAttribute("aria-hidden", "false");
@@ -330,6 +343,7 @@ function openCart() {
   dom.closeCartBtn.focus();
 }
 
+// Đóng ngăn giỏ hàng và trả lại trạng thái cuộn trang.
 function closeCart() {
   dom.cartDrawer.classList.remove("is-open");
   dom.cartDrawer.setAttribute("aria-hidden", "true");
@@ -338,6 +352,7 @@ function closeCart() {
   document.body.classList.remove("overflow-hidden");
 }
 
+// Xử lý thanh toán demo bằng cách xóa giỏ hàng sau khi tính tổng tiền.
 function checkout() {
   if (state.cart.length === 0) return;
 
@@ -353,6 +368,7 @@ function checkout() {
   showToast(`Đặt hàng demo thành công · ${formatCurrency(orderTotal)}`);
 }
 
+// Gắn các sự kiện tương tác cho sản phẩm, giỏ hàng và bộ lọc.
 function bindEvents() {
   dom.productGrid.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action='add']");
